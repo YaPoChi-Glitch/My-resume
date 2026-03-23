@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Починков Ярослав Владимирович | IT & Project Management</title>
+    <style>
+        /* Палитра: Deep Blue Enterprise */
+        :root {
+            --bg-main: #0a0d14;         
+            --bg-card: #141822;         
+            --accent: #3b82f6;          
+            --accent-hover: #60a5fa;    
+            --text-main: #f1f5f9;       
+            --text-muted: #94a3b8;      
+            --border: #1f2937;          
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-muted);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        #lang-btn {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        #lang-btn:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            padding: 100px 0 60px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin: 0 0 15px 0;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 19px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 800px;
+        }
+
+        .skills-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            transition: border-color 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            border-color: var(--accent);
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 80px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+
+        .content-block {
+            background-color: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 16px;
+        }
+
+        .job-item {
+            margin-bottom: 35px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .job-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .job-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 25px;
+            width: 2px;
+            height: calc(100% + 15px);
+            background-color: var(--border);
+        }
+        
+        .job-item:last-child::after {
+            display: none;
+        }
+        
+        .job-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .job-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .job-company {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+        
+        .project-tech {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .tech-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            margin-top: 100px;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            margin: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .links-group {
+            margin-top: 30px;
+        }
+
+        .contact-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        
+        .contact-link:hover {
+            color: var(--text-main);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .hero { padding: 60px 0 40px; }
+            .content-block { padding: 20px; }
+            .logo { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Починков Ярослав Владимирович</div>
+            <button id="lang-btn" onclick="toggleLanguage()">EN</button>
+        </header>
+
+        <section class="hero">
+            <h1 id="hero-title">Project Manager & Business Analyst</h1>
+            <p id="hero-subtitle" class="subtitle">Опытный менеджер с 6-летним стажем в управлении проектами и цепочками поставок. Перевожу операционный хаос в четкие IT-алгоритмы, автоматизирую процессы и руковожу распределенными командами.</p>
+            
+            <div class="skills-grid">
+                <div class="skill-tag">Project Management (Agile/Waterfall)</div>
+                <div class="skill-tag">JavaScript / Node.js</div>
+                <div class="skill-tag">SQL / API Integration</div>
+                <div class="skill-tag">ERP / Advanced MS Excel</div>
+                <div class="skill-tag">Jira / Confluence</div>
+                <div class="skill-tag">English (C1)</div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 id="about-heading">Обо мне</h2>
+            <div id="about-text" class="content-block">
+                Я пришел в IT-аналитику из реального сектора. Имею 6-летний опыт управления сложными цепями поставок в промышленных холдингах (НИПИГАЗ, Баимская ГОК, СЕГ).<br><br>
+                Мои ключевые компетенции: автоматизация отчетности, бизнес-анализ, сбор требований и работа с колоссальными массивами данных. Управлял распределенными командами до 70 человек и вел проекты с критическими дедлайнами. Профильное лингвистическое образование и английский уровня C1 позволяют мне свободно вести международные проекты.<br><br>
+                Сейчас я фокусируюсь на стыке менеджмента и IT: использую JavaScript, Node.js и SQL для проектирования автоматизированных решений и оптимизации бизнес-процессов.
+            </div>
+        </section>
+
+        <section class="experience-section">
+            <h2 id="exp-heading">Опыт работы (6+ лет)</h2>
+            
+            <div class="content-block">
+                <div class="job-item">
+                    <div class="job-title" id="job1-title">Supply Chain Coordinator / Analyst</div>
+                    <div class="job-company" id="job1-company">Баимская ГОК | Март 2025 — Настоящее время</div>
+                    <div class="job-desc" id="job1-desc">Управление 40-50 заказами одновременно (включая сложное технологическое оборудование). Управление данными в ERP-системе, автоматизация отчетности, контроль критических путей проекта (Risk Management). Взаимодействие с международными поставщиками на английском языке.</div>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-title" id="job2-title">Business Analyst / Process Lead</div>
+                    <div class="job-company" id="job2-company">НИПИГАЗ | Декабрь 2023 — Март 2025</div>
+                    <div class="job-desc" id="job2-desc">Унификация и автоматизация процессов отчетности. Сбор, консолидация и анализ данных. Администрирование договоров и внедрение мероприятий по выполнению плановых показателей. Развитие систем отчетности и визуализация данных.</div>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-title" id="job3-title">Project Manager</div>
+                    <div class="job-company" id="job3-company">Swiss Engineering Group (СЕГ) | Май 2021 — Октябрь 2023</div>
+                    <div class="job-desc" id="job3-desc">Координация распределенной команды из 70+ специалистов (инженеры, инспекторы). Планирование ресурсов (Resource Planning), ведение баз данных и аналитика. Ежедневное взаимодействие с заказчиками уровня НОВАТЭК, СИБУР, Газпромнефть.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section">
+            <h2 id="proj-heading">IT & Automation Проекты</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-title" id="proj1-title">Business Reporting Automation</div>
+                    <div id="proj1-desc" style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Разработка скриптов для парсинга данных и автоматического формирования комплексной отчетности в сводных таблицах.</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Google Apps Script</span>
+                        <span class="tech-tag">Excel API</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title" id="proj2-title">Data Extraction Bot</div>
+                    <div id="proj2-desc" style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Telegram-бот на базе Node.js для агрегации информации и оперативного оповещения проектной команды о статусах.</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Telegram API</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <div class="logo">Починков Ярослав Владимирович</div>
+            <h2 id="contact-heading" style="border: none; justify-content: center; margin-top: 30px; margin-bottom: 10px;">Связь со мной</h2>
+            <p id="contact-sub" style="color: var(--text-muted); margin-bottom: 30px;">Москва (м. Павелецкая) | Готов к командировкам и релокации</p>
+            <a href="mailto:Tenteruvich@gmail.com" class="contact-btn" id="contact-email">Tenteruvich@gmail.com</a>
+            <a href="tel:+79774805030" class="contact-btn" id="contact-phone" style="background-color: var(--bg-card); border: 1px solid var(--border);">+7 (977) 480-50-30</a>
+            
+            <div class="links-group">
+                <a href="https://github.com/YaPoChi-Glitch" target="_blank" class="contact-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/yaroslav-pochinkov-390290297/" target="_blank" class="contact-link">LinkedIn</a>
+                <a href="https://t.me/CroCodIlSPID" target="_blank" class="contact-link">Telegram</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let currentLang = 'ru';
+
+        const dict = {
+            ru: {
+                btn: "EN",
+                name: "Починков Ярослав Владимирович",
+                title: "Project Manager & Business Analyst",
+                subtitle: "Опытный менеджер с 6-летним стажем в управлении проектами и цепочками поставок. Перевожу операционный хаос в четкие IT-алгоритмы, автоматизирую процессы и руковожу распределенными командами.",
+                aboutHeading: "Обо мне",
+                aboutText: "Я пришел в IT-аналитику из реального сектора. Имею 6-летний опыт управления сложными цепями поставок в промышленных холдингах (НИПИГАЗ, Баимская ГОК, СЕГ).<br><br>Мои ключевые компетенции: автоматизация отчетности, бизнес-анализ, сбор требований и работа с колоссальными массивами данных. Управлял распределенными командами до 70 человек и вел проекты с критическими дедлайнами. Профильное лингвистическое образование и английский уровня C1 позволяют мне свободно вести международные проекты.<br><br>Сейчас я фокусируюсь на стыке менеджмента и IT: использую JavaScript, Node.js и SQL для проектирования автоматизированных решений и оптимизации бизнес-процессов.",
+                expHeading: "Опыт работы (6+ лет)",
+                job1Title: "Supply Chain Coordinator / Analyst",
+                job1Company: "Баимская ГОК | Март 2025 — Настоящее время",
+                job1Desc: "Управление 40-50 заказами одновременно (включая сложное технологическое оборудование). Управление данными в ERP-системе, автоматизация отчетности, контроль критических путей проекта (Risk Management). Взаимодействие с международными поставщиками на английском языке.",
+                job2Title: "Business Analyst / Process Lead",
+                job2Company: "НИПИГАЗ | Декабрь 2023 — Март 2025",
+                job2Desc: "Унификация и автоматизация процессов отчетности. Сбор, консолидация и анализ данных. Администрирование договоров и внедрение мероприятий по выполнению плановых показателей. Развитие систем отчетности и визуализация данных.",
+                job3Title: "Project Manager",
+                job3Company: "Swiss Engineering Group (СЕГ) | Май 2021 — Октябрь 2023",
+                job3Desc: "Координация распределенной команды из 70+ специалистов (инженеры, инспекторы). Планирование ресурсов (Resource Planning), ведение баз данных и аналитика. Ежедневное взаимодействие с заказчиками уровня НОВАТЭК, СИБУР, Газпромнефть.",
+                projHeading: "IT & Automation Проекты",
+                proj1Title: "Business Reporting Automation",
+                proj1Desc: "Разработка скриптов для парсинга данных и автоматического формирования комплексной отчетности в сводных таблицах.",
+                proj2Title: "Data Extraction Bot",
+                proj2Desc: "Telegram-бот на базе Node.js для агрегации информации и оперативного оповещения проектной команды о статусах.",
+                contactHeading: "Связь со мной",
+                contactSub: "Москва (м. Павелецкая) | Готов к командировкам и релокации"
+            },
+            en: {
+                btn: "RU",
+                name: "Yaroslav Vladimirovich Pochinkov",
+                title: "Project Manager & Business Analyst",
+                subtitle: "Experienced manager with 6+ years in project and supply chain management. I turn operational chaos into clear IT algorithms, automate processes, and lead distributed teams.",
+                aboutHeading: "About Me",
+                aboutText: "I transitioned into IT analytics from the real sector. I have 6 years of experience managing complex supply chains in industrial holdings (NIPIGAS, Baimskaya GOK, SEG).<br><br>My key competencies include reporting automation, business analysis, requirements gathering, and working with massive data arrays. I have managed distributed teams of up to 70 people and led projects with critical deadlines. My linguistics degree and C1 English proficiency allow me to seamlessly manage international projects.<br><br>I am currently focusing on the intersection of management and IT: leveraging JavaScript, Node.js, and SQL to design automated solutions and optimize business processes.",
+                expHeading: "Work Experience (6+ years)",
+                job1Title: "Supply Chain Coordinator / Analyst",
+                job1Company: "Baimskaya GOK | March 2025 — Present",
+                job1Desc: "Managing 40-50 high-stakes orders simultaneously (including heavy technological equipment). Data management in ERP systems, reporting automation, and critical path control (Risk Management). Communicating with international suppliers in English.",
+                job2Title: "Business Analyst / Process Lead",
+                job2Company: "NIPIGAS | December 2023 — March 2025",
+                job2Desc: "Unification and automation of reporting processes. Data collection, consolidation, and analysis. Contract administration and implementation of performance metrics. Development of reporting systems and data visualization.",
+                job3Title: "Project Manager",
+                job3Company: "Swiss Engineering Group (SEG) | May 2021 — October 2023",
+                job3Desc: "Coordinating a distributed team of 70+ specialists (engineers, inspectors). Resource planning, database management, and analytics. Daily interaction with major clients like NOVATEK, SIBUR, Gazpromneft.",
+                projHeading: "IT & Automation Projects",
+                proj1Title: "Business Reporting Automation",
+                proj1Desc: "Developing scripts for data parsing and automated generation of comprehensive reports in pivot tables.",
+                proj2Title: "Data Extraction Bot",
+                proj2Desc: "Node.js-based Telegram bot for information aggregation and real-time status alerts for the project team.",
+                contactHeading: "Get in Touch",
+                contactSub: "Moscow | Open to relocation and business trips"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            
+            document.getElementById('lang-btn').innerText = dict[currentLang].btn;
+            const logos = document.querySelectorAll('.logo');
+            logos[0].innerText = dict[currentLang].name;
+            logos[1].innerText = dict[currentLang].name;
+
+            document.getElementById('hero-title').innerText = dict[currentLang].title;
+            document.getElementById('hero-subtitle').innerText = dict[currentLang].subtitle;
+            document.getElementById('about-heading').innerText = dict[currentLang].aboutHeading;
+            document.getElementById('about-text').innerHTML = dict[currentLang].aboutText;
+            
+            document.getElementById('exp-heading').innerText = dict[currentLang].expHeading;
+            document.getElementById('job1-title').innerText = dict[currentLang].job1Title;
+            document.getElementById('job1-company').innerText = dict[currentLang].job1Company;
+            document.getElementById('job1-desc').innerText = dict[currentLang].job1Desc;
+            document.getElementById('job2-title').innerText = dict[currentLang].job2Title;
+            document.getElementById('job2-company').innerText = dict[currentLang].job2Company;
+            document.getElementById('job2-desc').innerText = dict[currentLang].job2Desc;
+            document.getElementById('job3-title').innerText = dict[currentLang].job3Title;
+            document.getElementById('job3-company').innerText = dict[currentLang].job3Company;
+            document.getElementById('job3-desc').innerText = dict[currentLang].job3Desc;
+            
+            document.getElementById('proj-heading').innerText = dict[currentLang].projHeading;
+            document.getElementById('proj1-title').innerText = dict[currentLang].proj1Title;
+            document.getElementById('proj1-desc').innerText = dict[currentLang].proj1Desc;
+            document.getElementById('proj2-title').innerText = dict[currentLang].proj2Title;
+            document.getElementById('proj2-desc').innerText = dict[currentLang].proj2Desc;
+
+            document.getElementById('contact-heading').innerText = dict[currentLang].contactHeading;
+            document.getElementById('contact-sub').innerText = dict[currentLang].contactSub;
+        }
+    </script>
+</body>
+</html>
